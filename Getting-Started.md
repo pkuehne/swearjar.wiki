@@ -1,4 +1,4 @@
-# Getting Started
+# Set-up library
 SwearJar has no dependencies beyond `ncurses` itself, so you can get up and running quickly. The following sections will walk you through the whole process of creating your first "Hello World" application from scratch.
 
 > This guide is aimed at Ubuntu, but should work for any reasonably modern distribution
