@@ -40,6 +40,7 @@ sudo make install # Install the library and headers in system directories
 That's it! Now the swearjar library is available on your system for any project to use
 
 ## Hello World
+This example can also be found in the `examples` folder in the repository.
 Create a new directory where you keep your projects and name it whatever you like or just `hello-world`.
 ```bash
 mkdir hello-world && cd hello-world
@@ -52,8 +53,8 @@ Edit a new file called `main.cpp` with the following contents:
 int main() {
     using namespace SwearJar;
     Screen screen(std::make_shared<SwearJar::CursesWrapper>());
-    screen.init();
-    screen.unhandled_keys = [&screen](KeyEvent& event) { screen.quit(); };
+    screen.initialize();
+    screen.unhandledKeys = [&screen](KeyEvent event) { screen.quit(); };
 
     auto& window = screen.createWindow<Window>();
     auto& label = window.baseWidget().createWidget<Label>("Label");
