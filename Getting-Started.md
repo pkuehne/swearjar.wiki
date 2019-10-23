@@ -53,6 +53,7 @@ int main() {
     using namespace SwearJar;
     Screen screen(std::make_shared<SwearJar::CursesWrapper>());
     screen.init();
+    screen.unhandled_keys = [&screen](KeyEvent& event) { screen.quit(); };
 
     auto& window = screen.createWindow<Window>();
     auto& label = window.baseWidget().createWidget<Label>("Label");
@@ -74,4 +75,4 @@ and then run the result via
 ./hello-world
 ```
 
-You should see the words "Hello World" in the top-left corner of the screen.
+You should see the words "Hello World" in the top-left corner of the screen. Press any key to quit the program.
