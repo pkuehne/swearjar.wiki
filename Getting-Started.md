@@ -1,5 +1,5 @@
-# Set-up library
-SwearJar has no dependencies beyond `ncurses` itself, so you can get up and running quickly. The following sections will walk you through the whole process of creating your first "Hello World" application from scratch.
+# Install SwearJar
+SwearJar has no dependencies beyond `ncurses` itself, so you can get up and running quickly. The following sections will walk you through the whole process of installing the library and then creating your first "Hello World" application from scratch.
 
 > This guide is aimed at Ubuntu, but should work for any reasonably modern distribution
 
@@ -39,3 +39,39 @@ sudo make install # Install the library and headers in system directories
 ```
 That's it! Now the swearjar library is available on your system for any project to use
 
+## Hello World
+Create a new directory where you keep your projects and name it whatever you like or just `hello-world`.
+```bash
+mkdir hello-world && cd hello-world
+```
+
+Edit a new file called `main.cpp` with the following contents:
+```cpp
+#include <swearjar/swearjar.h>
+
+int main() {
+    using namespace SwearJar;
+    Screen screen(std::make_shared<SwearJar::CursesWrapper>());
+    screen.init();
+
+    auto& window = screen.createWindow<Window>();
+    auto& label = window.baseWidget().createWidget<Label>("Label");
+    label.text(L"Hello World 👋");
+
+    screen.run();
+    return 0;
+}
+```
+
+## Build and run
+Save the file and then run the following to build the file
+```bash
+g++ -o hello-world main.cpp -lswearjar -lncursesw
+```
+
+and then run the result via
+```bash
+./hello-world
+```
+
+You should see the words "Hello World" in the top-left corner of the screen.
