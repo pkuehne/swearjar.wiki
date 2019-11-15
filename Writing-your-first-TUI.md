@@ -36,7 +36,7 @@ public:
 ### `hello_swearjar.cpp`
 Then create a new `hello-swearjar.cpp` file and put in the following:
 ```cpp
-#include "hello-swearjar.h"
+#include "hello_swearjar.h"
 HelloSwearJarWindow::HelloSwearJarWindow(SwearJar::Screen& screen)
                         : Window(screen) {
 }
