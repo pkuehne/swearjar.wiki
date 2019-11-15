@@ -70,7 +70,8 @@ Put the following in the constructor for your `HelloSwearJarWindow` class:
     baseWidget().alignment(SwearJar::LayoutWidget::Alignment::Horizontal);
 
     baseWidget().addSpacer();
-    auto& label = baseWidget().createWidget<SwearJar::Frame>("lblHello");
+    auto& label = baseWidget().createWidget<SwearJar::Label>("lblHello");
+    label.text(L"Hello");
     baseWidget().addSpacer();
 ```
 
