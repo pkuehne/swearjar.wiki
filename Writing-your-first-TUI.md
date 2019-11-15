@@ -67,10 +67,10 @@ To make Layouts more useful, you can use `Spacer` Widgets, which do not display 
 
 Put the following in the constructor for your `HelloSwearJarWindow` class:
 ```cpp
-    baseWidget().alignment(LayoutWidget::Alignment::Horizontal);
+    baseWidget().alignment(SwearJar::LayoutWidget::Alignment::Horizontal);
 
     baseWidget().addSpacer();
-    auto& label = baseWidget().createWidget<Frame>("lblHello");
+    auto& label = baseWidget().createWidget<SwearJar::Frame>("lblHello");
     baseWidget().addSpacer();
 ```
 
