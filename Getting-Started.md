@@ -51,13 +51,12 @@ Edit a new file called `main.cpp` with the following contents:
 #include <swearjar/swearjar.h>
 
 int main() {
-    using namespace SwearJar;
-    Screen screen(std::make_shared<SwearJar::CursesWrapper>());
+    namespace SJ = SwearJar;
+    SJ::Screen screen(new SJ::CursesWrapper());
     screen.initialize();
-    screen.unhandledKeys = [&screen](KeyEvent event) { screen.quit(); };
 
-    auto& window = screen.createWindow<Window>();
-    auto& label = window.baseWidget().createWidget<Label>("Label");
+    auto& window = screen.createWindow<SJ::Window>();
+    auto& label = window.baseWidget().createWidget<SJ::Label>("Label");
     label.text(L"Hello World 👋");
 
     screen.run();
