@@ -8,7 +8,7 @@ See the [[Getting Started]] guide on how to set up SwearJar for your system.
 Start with a new file, called `main.cpp` and put the following boilerplate:
 ```cpp
 int main() {
-    SwearJar::Screen screen(std::make_shared<SwearJar::CursesWrapper>());
+    SwearJar::Screen screen(new SwearJar::CursesWrapper());
     screen.initialize();
 
     screen.run();
@@ -47,7 +47,7 @@ Go back to your `main.cpp`. You'll need to include the header via `#include` at 
 #include "hello_swearjar.h"
 
 int main() {
-    SwearJar::Screen screen(std::make_shared<SwearJar::CursesWrapper>());
+    SwearJar::Screen screen(new SwearJar::CursesWrapper());
     screen.initialize();
 
     auto& window = screen.createWindow<HelloSwearJarWindow>();
