@@ -1,5 +1,3 @@
-# LayoutWidget
-
 A LayoutWidget is a type of [[CollectionWidget]], which distributes the held Widgets horizontally, vertically or by a fixed position. The first two modes are used to create dynamic, self-adjusting layouts.
 
 > The baseWidget() on each [[Window]] is a LayoutWidget
